@@ -1,0 +1,481 @@
+{
+  "findings": [
+    {
+      "id": "4010f5504887",
+      "rule_id": "(文件)",
+      "code": "E1XXX",
+      "severity": "block",
+      "title": "规则文件整体不参与本次判定",
+      "detail": "E1001 规则文件无法解析: broken.yaml:4 Flow sequence in block collection must be sufficiently indented and end with a ] at line 4, column 1:",
+      "source_ref": {
+        "file": "broken.yaml",
+        "line": 4
+      },
+      "source": "deterministic"
+    },
+    {
+      "id": "639f82fcb9ab",
+      "rule_id": "R002-OWNER-CONFLICT",
+      "code": "C1",
+      "severity": "block",
+      "title": "归属冲突：一条规则声明多个动作类别",
+      "detail": "动作类别 拆零（splitting） / 发药（dispensing） 同时出现；一条规则只能落进一个动作分组",
+      "source_ref": {
+        "file": "2026-11-outpatient.yaml",
+        "line": 10,
+        "quote": "- rule_id: R002-OWNER-CONFLICT"
+      },
+      "source": "deterministic",
+      "advice": "拆成两条各含一个动作类别的规则后再下发"
+    },
+    {
+      "id": "30db374c4268",
+      "rule_id": "R003-ORPHAN",
+      "code": "C3",
+      "severity": "block",
+      "title": "孤儿引用：院内药品码不在目录中",
+      "detail": "缺失院内码 YC999；相似码 YC001, YC002, YC003 仅作提示，不自动绑定",
+      "source_ref": {
+        "file": "2026-11-outpatient.yaml",
+        "line": 16,
+        "quote": "- rule_id: R003-ORPHAN"
+      },
+      "source": "deterministic",
+      "advice": "确认该药品已在药房系统目录内或修正院内码"
+    },
+    {
+      "id": "d8267be6c842",
+      "rule_id": "R004-NONSTANDARD",
+      "code": "C5",
+      "severity": "warning",
+      "title": "字段写法非标，归一后可用",
+      "detail": "归一前后对照：condition.split_allowed \" YES \"→true",
+      "source_ref": {
+        "file": "2026-11-outpatient.yaml",
+        "line": 22,
+        "quote": "- rule_id: R004-NONSTANDARD"
+      },
+      "source": "deterministic",
+      "before_after": [
+        {
+          "field": "condition.split_allowed",
+          "before": " YES ",
+          "after": true
+        }
+      ]
+    },
+    {
+      "id": "5d4ce101f336",
+      "rule_id": "R005-NO-BASIS",
+      "code": "C6",
+      "severity": "block",
+      "title": "缺依据：规则无法说清依据哪条制度",
+      "detail": "缺失字段 basis.source；依据须指向制度或厂商实施单及其条款 / 段落",
+      "source_ref": {
+        "file": "2026-11-outpatient.yaml",
+        "line": 28,
+        "quote": "- rule_id: R005-NO-BASIS"
+      },
+      "source": "deterministic",
+      "advice": "补齐 basis.source 与 basis.clause"
+    },
+    {
+      "id": "7e2264e740c7",
+      "rule_id": "splitting",
+      "code": "C1",
+      "severity": "block",
+      "title": "分组名重复",
+      "detail": "动作分组 splitting 出现 2 次，组名不得重复",
+      "source_ref": {
+        "file": "2026-11-addendum.yaml",
+        "line": 4,
+        "quote": "- rule_id: R006-CATCHALL"
+      },
+      "source": "deterministic"
+    },
+    {
+      "id": "11bf6a8682a9",
+      "rule_id": "YC007",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC007（缬沙坦胶囊）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 8
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "3e8251c42393",
+      "rule_id": "YC008",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC008（阿托伐他汀钙片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 9
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "991e6eed4fc1",
+      "rule_id": "YC009",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC009（氯吡格雷片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 10
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "b059e3019fa4",
+      "rule_id": "YC010",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC010（左甲状腺素钠片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 11
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "4ccf1a02e99b",
+      "rule_id": "YC011",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC011（碳酸钙D3片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 12
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "f0c29d57f071",
+      "rule_id": "YC012",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC012（布洛芬混悬液）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 13
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "4b30a4eaadb2",
+      "rule_id": "YC013",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC013（莫西沙星片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 14
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "895121f81e75",
+      "rule_id": "YC014",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC014（阿卡波糖片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 15
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "7397155411f5",
+      "rule_id": "YC015",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC015（美托洛尔缓释片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 16
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "6e874a6dcb21",
+      "rule_id": "YC016",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC016（呋塞米片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 17
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "c338ade4a9e0",
+      "rule_id": "YC017",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC017（螺内酯片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 18
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "26bc44dbb73a",
+      "rule_id": "YC018",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC018（多肽䗪虫胶囊）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 19
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "ea1b3aab2512",
+      "rule_id": "YC019",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC019（维生素C片）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 20
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "b69c86521d7f",
+      "rule_id": "YC020",
+      "code": "C4",
+      "severity": "info",
+      "title": "目录有药但无规则覆盖",
+      "detail": "院内码 YC020（外用碘酊）is_active=true，未被本轮采纳规则引用；仅清单，不阻断进包",
+      "source_ref": {
+        "file": "drug-catalog",
+        "line": 21
+      },
+      "source": "deterministic",
+      "advice": "由门诊药房主管确认是否需要新增或恢复规则"
+    },
+    {
+      "id": "c88dfe3f8235",
+      "rule_id": "R004-NONSTANDARD",
+      "code": "C7",
+      "severity": "info",
+      "title": "僵尸规则：窗口内零命中",
+      "detail": "窗口 2026-10-31T04:00:00.000Z ~ 2026-11-30T04:00:00.000Z（30 日）内该规则命中 0 条；差集口径 = 合法规则集 - 命中规则集；仅提示，不阻断进包",
+      "source_ref": {
+        "file": "2026-11-outpatient.yaml",
+        "line": 22,
+        "quote": "- rule_id: R004-NONSTANDARD"
+      },
+      "source": "deterministic",
+      "advice": "先确认是否为冷门药，再决定是否保留规则"
+    }
+  ],
+  "stats": {
+    "ruleCount": 6,
+    "conflictCount": 2,
+    "orphanCount": 15,
+    "neverCount": 2
+  },
+  "bundle": {
+    "bundle_id": "bundle-RS-2026-",
+    "rule_set_id": "RS-2026-11-DEMO",
+    "version": "r-2026-11-10.1",
+    "generated_at": "2026-12-14T00:50:47.561Z",
+    "source_hash": "c36c465bac7d480209f2b057798adf4a4b21716ee1667033977ef1b688c892f6",
+    "rules": [
+      {
+        "rule_id": "R006-CATCHALL",
+        "scope": "outpatient_pharmacy",
+        "action": "preparing",
+        "applies_to": [
+          "YC006"
+        ],
+        "condition": {
+          "tier": "B"
+        },
+        "effect": {
+          "allow": true
+        },
+        "basis": {
+          "source": "门诊药房发药规则制度",
+          "clause": "第9条"
+        },
+        "source_ref": {
+          "file": "2026-11-addendum.yaml",
+          "line": 4,
+          "quote": "- rule_id: R006-CATCHALL"
+        }
+      },
+      {
+        "rule_id": "R001-NORMAL",
+        "scope": "outpatient_pharmacy",
+        "action": "dispensing",
+        "applies_to": [
+          "YC001",
+          "YC002"
+        ],
+        "condition": {
+          "is_prescription": true,
+          "tier": "A"
+        },
+        "effect": {
+          "allow": true
+        },
+        "basis": {
+          "source": "门诊药房发药规则制度",
+          "clause": "第3条"
+        },
+        "source_ref": {
+          "file": "2026-11-outpatient.yaml",
+          "line": 4,
+          "quote": "- rule_id: R001-NORMAL"
+        }
+      }
+    ],
+    "catalog_refs": [
+      "YC001",
+      "YC002",
+      "YC006"
+    ],
+    "bundle_sha256": "380917d797c1a4cb63b2cf7fbbefd03c087880eff7f2abdc11bbd84100aa4d5b",
+    "idempotency_key": "04396e5ba7992c7e7469f10be90e566440772de1629f1a2df29d7d3d81103d64"
+  },
+  "reconcile": {
+    "window": "2026-10-31T04:00:00.000Z ~ 2026-11-30T04:00:00.000Z",
+    "hitCount": 8,
+    "diffs": [
+      {
+        "kind": "events_extra",
+        "rule_id": "R004-NONSTANDARD",
+        "event_id": "EV004",
+        "reason": "流水标注规则但重算未命中：可能目录增量未同步或人工标注错误"
+      },
+      {
+        "kind": "events_extra",
+        "rule_id": "R001-NORMAL",
+        "event_id": "EV016",
+        "reason": "流水标注规则但重算未命中：可能目录增量未同步或人工标注错误"
+      },
+      {
+        "kind": "events_extra",
+        "rule_id": "R004-NONSTANDARD",
+        "event_id": "EV024",
+        "reason": "流水标注规则但重算未命中：可能目录增量未同步或人工标注错误"
+      },
+      {
+        "kind": "recomputed_extra",
+        "rule_id": "R002-OWNER-CONFLICT",
+        "event_id": "EV023",
+        "reason": "本工具重算命中但流水未标注该规则：可能规则未下发或流水人工标注遗漏"
+      },
+      {
+        "kind": "recomputed_extra",
+        "rule_id": "R006-CATCHALL",
+        "event_id": "EV026",
+        "reason": "本工具重算命中但流水未标注该规则：可能规则未下发或流水人工标注遗漏"
+      }
+    ],
+    "rows": [
+      {
+        "rule_id": "R001-NORMAL",
+        "event_id": "EV001",
+        "drug_code": "YC001",
+        "action": "dispensing"
+      },
+      {
+        "rule_id": "R001-NORMAL",
+        "event_id": "EV002",
+        "drug_code": "YC002",
+        "action": "dispensing"
+      },
+      {
+        "rule_id": "R002-OWNER-CONFLICT",
+        "event_id": "EV003",
+        "drug_code": "YC003",
+        "action": "splitting"
+      },
+      {
+        "rule_id": "R006-CATCHALL",
+        "event_id": "EV006",
+        "drug_code": "YC006",
+        "action": "preparing"
+      },
+      {
+        "rule_id": "R001-NORMAL",
+        "event_id": "EV021",
+        "drug_code": "YC001",
+        "action": "dispensing"
+      },
+      {
+        "rule_id": "R001-NORMAL",
+        "event_id": "EV022",
+        "drug_code": "YC002",
+        "action": "dispensing"
+      },
+      {
+        "rule_id": "R002-OWNER-CONFLICT",
+        "event_id": "EV023",
+        "drug_code": "YC003",
+        "action": "splitting"
+      },
+      {
+        "rule_id": "R006-CATCHALL",
+        "event_id": "EV026",
+        "drug_code": "YC006",
+        "action": "preparing"
+      }
+    ]
+  },
+  "logs": [
+    "{\"ts\":\"2026-11-30T04:00:00.000Z\",\"level\":\"info\",\"event\":\"scan.started\",\"rule_files\":3}",
+    "{\"ts\":\"2026-11-30T04:00:01.220Z\",\"level\":\"info\",\"event\":\"rules.parsed\",\"count\":6}",
+    "{\"ts\":\"2026-11-30T04:00:01.480Z\",\"level\":\"info\",\"event\":\"scan.completed\",\"findings\":21}",
+    "{\"ts\":\"2026-11-30T04:00:02.010Z\",\"level\":\"info\",\"event\":\"bundle.built\",\"rules\":2}"
+  ],
+  "logSecrets": [
+    "PHARMACY_API_TOKEN",
+    "MODEL_API_KEY"
+  ],
+  "status": {
+    "deterministic": 2,
+    "semantic": 0
+  },
+  "inboxPath": "C:/pharmacy/rules-inbox",
+  "lastScan": "2026-11-30 12:00:00",
+  "publishReceipt": "RCP-20261130-001"
+}

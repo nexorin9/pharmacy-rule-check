@@ -1,0 +1,9 @@
+rule_set_id: RS-2026-11-DEMO
+scope: outpatient_pharmacy
+rules:
+  - rule_id: R006-CATCHALL
+    action: preparing
+    applies_to: [YC006]
+    condition: { tier: B }
+    effect: { allow: true }
+    basis: { source: 门诊药房发药规则制度, clause: 第9条 }

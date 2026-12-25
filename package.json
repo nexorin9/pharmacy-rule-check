@@ -1,0 +1,46 @@
+{
+  "name": "pharmacy-rule-check",
+  "version": "0.1.0",
+  "description": "门诊药房发药规则校验 —— 把本月发药规则文件与院内药品目录交给桌面常驻工具，当场拿到条条带源行号的冲突清单，勾选后幂等下发规范化规则包到药房系统。",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/main/index.js",
+  "bin": {
+    "pharmacy-rule-check": "dist/cli/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && vite build && node scripts/copy-preload.mjs",
+    "build:renderer": "vite build && node scripts/copy-preload.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "start": "npm run build && set PRC_ELECTRON_MAIN=1 && electron .",
+    "scan": "tsx src/cli/index.ts scan",
+    "publish": "tsx src/cli/index.ts publish",
+    "doctor": "tsx src/cli/index.ts doctor",
+    "fetch-public-data": "tsx scripts/fetch-public-data.ts"
+  },
+  "dependencies": {
+    "electron": "^33.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "yaml": "^2.6.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

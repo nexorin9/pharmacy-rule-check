@@ -1,0 +1,33 @@
+rule_set_id: RS-2026-11-DEMO
+scope: outpatient_pharmacy
+rules:
+  - rule_id: R001-NORMAL
+    action: dispensing
+    applies_to: [YC001, YC002]
+    condition: { is_prescription: true, tier: A }
+    effect: { allow: true }
+    basis: { source: 门诊药房发药规则制度, clause: 第3条 }
+  - rule_id: R002-OWNER-CONFLICT
+    action: [splitting, dispensing]
+    applies_to: [YC003]
+    condition: { dosage_form: 缓释片 }
+    effect: { allow: false }
+    basis: { source: 厂商实施单-拆零, clause: 第2.1节 }
+  - rule_id: R003-ORPHAN
+    action: splitting
+    applies_to: [YC999]
+    condition: { packaging_code_prefix: P }
+    effect: { allow: true }
+    basis: { source: 门诊药房发药规则制度, clause: 第5条 }
+  - rule_id: R004-NONSTANDARD
+    action: splitting
+    applies_to: [YC004]
+    condition: { split_allowed: " YES " }
+    effect: { allow: true }
+    basis: { source: 厂商实施单-拆零, clause: 第2.2节 }
+  - rule_id: R005-NO-BASIS
+    action: returning
+    applies_to: [YC005]
+    condition: { tier: B }
+    effect: { allow: false }
+    basis: { clause: 第7条 }

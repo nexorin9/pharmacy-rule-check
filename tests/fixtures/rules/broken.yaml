@@ -1,0 +1,3 @@
+rule_set_id: RS-BROKEN
+rules:
+  - rule_id: [未闭合
